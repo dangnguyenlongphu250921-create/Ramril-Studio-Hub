@@ -1,0 +1,43 @@
+/* ============================================================
+   RAMRIL HUB — RESPONSIVE & REDUCED MOTION
+   ============================================================ */
+
+@media (min-width: 600px) {
+  .app-shell {
+    padding: var(--space-lg) var(--space-lg) 5rem;
+  }
+
+  .hero-header {
+    padding: 1.75rem 1.65rem 1.5rem;
+  }
+
+  .shortcut-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .shortcut-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hero-header__main {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail-h,
+  .trail-d,
+  .scanlines::after,
+  .is-glitching,
+  .is-glitching .rgb-split::before,
+  .is-glitching .rgb-split::after,
+  .is-touch-flash,
+  .shortcut-card:hover .card-trail {
+    animation: none !important;
+  }
+}

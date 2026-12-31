@@ -1,0 +1,136 @@
+/* ============================================================
+   RAMRIL HUB — BASE & ATMOSPHERE
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--metallic-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--metallic-white);
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Layered dark background atmosphere */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 27, 59, 0.72), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 85%, rgba(40, 123, 255, 0.08), transparent 60%),
+    radial-gradient(ellipse 45% 35% at 10% 70%, rgba(255, 23, 68, 0.045), transparent 65%),
+    linear-gradient(180deg, #050609 0%, #070B14 55%, #050609 100%);
+}
+
+/* Subtle holographic grid */
+.atmosphere__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(232, 241, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 241, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 35%, #000 10%, transparent 80%);
+}
+
+/* Restrained digital noise texture (SVG pattern, zero canvas cost) */
+.atmosphere__noise {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/textures/noise.svg');
+  background-repeat: repeat;
+  background-size: 160px 160px;
+  opacity: 0.045;
+  mix-blend-mode: screen;
+}
+
+/* Horizontal scanline overlay */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-scanlines);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(232, 241, 255, 0.022) 3px,
+    rgba(5, 6, 9, 0.08) 4px
+  );
+  opacity: 0.7;
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(232, 241, 255, 0.03),
+    rgba(40, 123, 255, 0.035),
+    transparent
+  );
+  animation: scanSweep 11s linear infinite;
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(-140px); }
+  100% { transform: translateY(105vh); }
+}
+
+.app-shell {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: var(--space-md) var(--space-md) 4.5rem;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}

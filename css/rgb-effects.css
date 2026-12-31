@@ -1,0 +1,302 @@
+/* ============================================================
+   RAMRIL HUB — SIGNATURE RGB EFFECT SYSTEM
+   1. Chromatic Aberration
+   2. RGB Light Trails (Horizontal + Diagonal)
+   3. Multi-layered Digital Glitch Distortion
+   ============================================================ */
+
+/* --- 1. CHROMATIC ABERRATION --- */
+.rgb-text {
+  position: relative;
+  display: inline-block;
+  color: var(--metallic-white);
+  text-shadow:
+    -1.6px 0 0 rgba(255, 23, 68, 0.72),
+     1.6px 0 0 rgba(40, 123, 255, 0.78),
+     0.4px 0.9px 0 rgba(0, 245, 160, 0.35);
+}
+
+.rgb-text--subtle {
+  text-shadow:
+    -1px 0 0 rgba(255, 23, 68, 0.48),
+     1px 0 0 rgba(40, 123, 255, 0.52),
+     0 0.6px 0 rgba(0, 245, 160, 0.2);
+}
+
+/* Layered pseudo-element RGB split for hero title */
+.rgb-split {
+  position: relative;
+  display: inline-block;
+}
+
+.rgb-split::before,
+.rgb-split::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.78;
+}
+
+.rgb-split::before {
+  color: var(--rgb-red);
+  transform: translate3d(-2.2px, -0.5px, 0);
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 0 44%);
+  mix-blend-mode: screen;
+}
+
+.rgb-split::after {
+  color: var(--rgb-blue);
+  transform: translate3d(2.4px, 0.6px, 0);
+  clip-path: polygon(0 46%, 100% 46%, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+}
+
+/* --- 2. RGB LIGHT TRAILS --- */
+.rgb-trails-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Horizontal RGB light trail */
+.trail-h {
+  position: absolute;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 23, 68, 0.65) 18%,
+    rgba(232, 241, 255, 0.95) 50%,
+    rgba(0, 245, 160, 0.6) 68%,
+    rgba(40, 123, 255, 0.72) 84%,
+    transparent 100%
+  );
+  box-shadow:
+    0 -1px 4px rgba(255, 23, 68, 0.55),
+    0  1px 5px rgba(40, 123, 255, 0.6),
+    0  0   9px rgba(232, 241, 255, 0.45);
+  opacity: 0.75;
+  will-change: transform, opacity;
+}
+
+.trail-h::before,
+.trail-h::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  border-radius: 999px;
+}
+
+.trail-h::before {
+  top: -2px;
+  left: -12%;
+  width: 78%;
+  background: linear-gradient(90deg, transparent, rgba(255, 23, 68, 0.85), transparent);
+}
+
+.trail-h::after {
+  bottom: -2px;
+  right: -14%;
+  width: 82%;
+  background: linear-gradient(90deg, transparent, rgba(40, 123, 255, 0.85), rgba(0, 245, 160, 0.45), transparent);
+}
+
+.trail-h--1 {
+  top: 12%;
+  left: -30%;
+  width: 48%;
+  animation: trailDriftRight 9.5s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+
+.trail-h--2 {
+  top: 34%;
+  right: -35%;
+  width: 36%;
+  opacity: 0.55;
+  animation: trailDriftLeft 13s cubic-bezier(0.4, 0, 0.2, 1) infinite 2.2s;
+}
+
+.trail-h--3 {
+  bottom: 18%;
+  left: -40%;
+  width: 56%;
+  opacity: 0.45;
+  animation: trailDriftRight 16s linear infinite 5s;
+}
+
+@keyframes trailDriftRight {
+  0%   { transform: translateX(0); opacity: 0; }
+  12%  { opacity: 0.8; }
+  48%  { opacity: 0.55; }
+  88%  { opacity: 0.75; }
+  100% { transform: translateX(260%); opacity: 0; }
+}
+
+@keyframes trailDriftLeft {
+  0%   { transform: translateX(0); opacity: 0; }
+  18%  { opacity: 0.6; }
+  75%  { opacity: 0.4; }
+  100% { transform: translateX(-280%); opacity: 0; }
+}
+
+/* Diagonal RGB light trail */
+.trail-d {
+  position: absolute;
+  height: 1.5px;
+  width: 38vw;
+  min-width: 180px;
+  max-width: 420px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(0, 245, 160, 0.55) 28%,
+    rgba(232, 241, 255, 0.9) 52%,
+    rgba(255, 23, 68, 0.6) 72%,
+    transparent
+  );
+  box-shadow:
+    0 1px 6px rgba(40, 123, 255, 0.5),
+    0 -1px 4px rgba(255, 23, 68, 0.45);
+  transform-origin: center;
+  opacity: 0.35;
+}
+
+.trail-d--1 {
+  top: 16%;
+  right: -8%;
+  transform: rotate(-18deg);
+  animation: trailPulse 7.5s ease-in-out infinite;
+}
+
+.trail-d--2 {
+  top: 62%;
+  left: -10%;
+  transform: rotate(14deg);
+  opacity: 0.24;
+  animation: trailPulse 10.5s ease-in-out infinite 3.1s;
+}
+
+@keyframes trailPulse {
+  0%, 100% { opacity: 0.14; transform: rotate(-18deg) translateX(0); }
+  50%      { opacity: 0.48; transform: rotate(-18deg) translateX(-18px); }
+}
+
+/* Edge RGB light edge separation on frames */
+.rgb-edge {
+  position: relative;
+}
+
+.rgb-edge::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    -1.5px 0 0 rgba(255, 23, 68, 0.38),
+     1.5px 0 0 rgba(40, 123, 255, 0.42),
+     0 1px 0 rgba(0, 245, 160, 0.18);
+  opacity: 0.85;
+}
+
+/* --- 3. DIGITAL GLITCH DISTORTION --- */
+/* Fragment bar overlay inside header */
+.glitch-fragment {
+  position: absolute;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rgb-red),
+    var(--metallic-white),
+    var(--rgb-green),
+    var(--rgb-blue),
+    transparent
+  );
+}
+
+/* Active burst state triggered irregularly by glitch.js */
+.is-glitching .rgb-split::before {
+  animation: splitBurstRed 220ms steps(3, end) 1;
+}
+
+.is-glitching .rgb-split::after {
+  animation: splitBurstBlue 220ms steps(3, end) 1;
+}
+
+.is-glitching {
+  animation: layerShift 190ms steps(2, end) 1;
+}
+
+@keyframes splitBurstRed {
+  0%   { transform: translate3d(-2.2px, -0.5px, 0); clip-path: polygon(0 5%, 100% 5%, 100% 38%, 0 38%); }
+  40%  { transform: translate3d(-6px, -1px, 0); clip-path: polygon(0 28%, 100% 28%, 100% 55%, 0 55%); }
+  80%  { transform: translate3d(3px, 1px, 0); clip-path: polygon(0 0, 100% 0, 100% 22%, 0 22%); }
+  100% { transform: translate3d(-2.2px, -0.5px, 0); clip-path: polygon(0 0, 100% 0, 100% 44%, 0 44%); }
+}
+
+@keyframes splitBurstBlue {
+  0%   { transform: translate3d(2.4px, 0.6px, 0); clip-path: polygon(0 50%, 100% 50%, 100% 90%, 0 90%); }
+  40%  { transform: translate3d(6.5px, 1px, 0); clip-path: polygon(0 62%, 100% 62%, 100% 98%, 0 98%); }
+  80%  { transform: translate3d(-3px, -1px, 0); clip-path: polygon(0 40%, 100% 40%, 100% 78%, 0 78%); }
+  100% { transform: translate3d(2.4px, 0.6px, 0); clip-path: polygon(0 46%, 100% 46%, 100% 100%, 0 100%); }
+}
+
+@keyframes layerShift {
+  0%   { transform: translateX(0); }
+  30%  { transform: translateX(-3px); }
+  65%  { transform: translateX(2.5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Quick touch/click glitch flash */
+.is-touch-flash {
+  animation: touchFlash 160ms var(--ease-sharp) 1;
+}
+
+@keyframes touchFlash {
+  0%   { box-shadow: -3px 0 0 rgba(255, 23, 68, 0.85), 3px 0 0 rgba(40, 123, 255, 0.9); filter: brightness(1.25); }
+  100% { box-shadow: 0 0 0 transparent; filter: brightness(1); }
+}
+
+/* Card edge light sweep on hover */
+.card-trail {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rgb-red),
+    var(--metallic-white),
+    var(--rgb-blue),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .shortcut-card:hover .card-trail {
+    opacity: 1;
+    animation: cardTrailSweep 520ms var(--ease-sharp) 1;
+  }
+}
+
+@keyframes cardTrailSweep {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
