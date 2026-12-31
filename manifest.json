@@ -1,0 +1,9 @@
+{
+  "name": "RAMRIL HUB",
+  "short_name": "RAMRIL HUB",
+  "description": "Personal Digital Portal — Ethereal Glitch / RGB Digital Distortion",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050609",
+  "theme_color": "#050609"
+}

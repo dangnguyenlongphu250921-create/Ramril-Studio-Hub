@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050609" />
+  <title>RAMRIL HUB — Personal Digital Portal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/rgb-effects.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/modals.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Layered dark background atmosphere -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__grid"></div>
+    <div class="atmosphere__noise"></div>
+    <div class="rgb-trails-layer">
+      <span class="trail-h trail-h--1"></span>
+      <span class="trail-h trail-h--2"></span>
+      <span class="trail-h trail-h--3"></span>
+      <span class="trail-d trail-d--1"></span>
+      <span class="trail-d trail-d--2"></span>
+    </div>
+  </div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- Main Holographic Header -->
+    <header class="hero-header rgb-edge" id="heroHeader">
+      <span class="holo-corner holo-corner--tl" aria-hidden="true"></span>
+      <span class="holo-corner holo-corner--tr" aria-hidden="true"></span>
+      <span class="holo-corner holo-corner--bl" aria-hidden="true"></span>
+      <span class="holo-corner holo-corner--br" aria-hidden="true"></span>
+
+      <div class="hero-header__meta">
+        <span>SYS.PORTAL // V2.0</span>
+        <span class="signal-badge">
+          <span class="signal-dot"></span>
+          SIGNAL ACTIVE
+        </span>
+      </div>
+
+      <div class="hero-header__main">
+        <div>
+          <h1 class="hero-title rgb-text rgb-split" id="heroTitle" data-text="RAMRIL HUB">RAMRIL HUB</h1>
+          <p class="hero-subtitle">PERSONAL DIGITAL PORTAL</p>
+        </div>
+
+        <div class="hero-header__actions">
+          <button type="button" class="btn btn--primary" id="btnAddShortcut">+ ADD</button>
+          <button type="button" class="btn" id="btnExportBackup">EXPORT</button>
+          <button type="button" class="btn btn--ghost" id="btnImportBackup">IMPORT</button>
+          <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar" role="search">
+      <span class="search-bar__icon" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </span>
+      <label for="searchInput" class="sr-only">Search shortcuts</label>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-bar__input"
+        placeholder="SCAN SHORTCUTS..."
+        autocomplete="off"
+      />
+      <button type="button" id="searchClear" class="search-bar__clear" aria-label="Clear search">&times;</button>
+    </div>
+
+    <!-- Section 1: RAMRIL STUDIO -->
+    <section class="portal-section" aria-labelledby="headingStudio">
+      <div class="section-header">
+        <div class="section-header__left">
+          <h2 class="section-title rgb-text--subtle" id="headingStudio">RAMRIL STUDIO</h2>
+          <span class="section-id">// 01</span>
+        </div>
+        <span class="section-count" id="studioCount">00 NODES</span>
+      </div>
+      <div class="shortcut-grid" id="studioGrid"></div>
+    </section>
+
+    <!-- Section 2: OTHER -->
+    <section class="portal-section" aria-labelledby="headingOther">
+      <div class="section-header">
+        <div class="section-header__left">
+          <h2 class="section-title rgb-text--subtle" id="headingOther">OTHER</h2>
+          <span class="section-id">// 02</span>
+        </div>
+        <span class="section-count" id="otherCount">00 NODES</span>
+      </div>
+      <div class="shortcut-grid" id="otherGrid"></div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Shortcut Modal -->
+  <div class="modal-backdrop" id="shortcutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <span class="holo-corner holo-corner--tl" aria-hidden="true"></span>
+      <span class="holo-corner holo-corner--br" aria-hidden="true"></span>
+
+      <div class="modal__header">
+        <h3 class="modal__title rgb-text--subtle" id="modalTitle">ADD SHORTCUT</h3>
+        <button type="button" class="modal__close" id="btnCloseModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="shortcutForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="fieldName">Shortcut Name</label>
+          <input type="text" id="fieldName" class="form-control" maxlength="48" placeholder="e.g. RAMRIL NOTES" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fieldUrl">Website URL</label>
+          <input type="url" id="fieldUrl" class="form-control" placeholder="https://example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fieldSection">Section</label>
+          <select id="fieldSection" class="form-control">
+            <option value="studio">RAMRIL STUDIO</option>
+            <option value="other">OTHER</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fieldIcon">Custom Icon</label>
+          <div class="icon-upload-row">
+            <img id="iconPreview" class="icon-preview" src="./assets/icons/default.svg" alt="Icon preview" />
+            <input type="file" id="fieldIcon" class="form-control" accept="image/*" />
+          </div>
+        </div>
+
+        <p class="form-error" id="formError" role="alert"></p>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="btnCancelModal">CANCEL</button>
+          <button type="submit" class="btn btn--primary">SAVE</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title rgb-text--subtle" id="confirmTitle">CONFIRM</h3>
+      </div>
+      <p class="modal__body-text" id="confirmMessage"></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="btnConfirmCancel">CANCEL</button>
+        <button type="button" class="btn btn--danger" id="btnConfirmOk">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-Dot Context Menu -->
+  <div class="context-menu" id="contextMenu" role="menu">
+    <button type="button" class="context-menu__item" data-action="icon" role="menuitem">Change Icon</button>
+    <button type="button" class="context-menu__item" data-action="rename" role="menuitem">Rename Shortcut</button>
+    <button type="button" class="context-menu__item" data-action="edit-url" role="menuitem">Edit URL</button>
+    <button type="button" class="context-menu__item" data-action="move" role="menuitem">Move Section</button>
+    <button type="button" class="context-menu__item context-menu__item--danger" data-action="delete" role="menuitem">Delete</button>
+  </div>
+  <input type="file" id="quickIconInput" accept="image/*" hidden />
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
