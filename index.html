@@ -171,8 +171,8 @@
 
   <!-- 3-Dot Context Menu -->
   <div class="context-menu" id="contextMenu" role="menu">
-    <button type="button" class="context-menu__item" data-action="icon" role="menuitem">Change Icon</button>
-    <button type="button" class="context-menu__item" data-action="rename" role="menuitem">Rename Shortcut</button>
+    <button type="button" class="context-menu__item" data-action="change-icon" role="menuitem">Change Icon</button>
+    <button type="button" class="context-menu__item" data-action="edit" role="menuitem">Rename Shortcut</button>
     <button type="button" class="context-menu__item" data-action="edit-url" role="menuitem">Edit URL</button>
     <button type="button" class="context-menu__item" data-action="move" role="menuitem">Move Section</button>
     <button type="button" class="context-menu__item context-menu__item--danger" data-action="delete" role="menuitem">Delete</button>
@@ -182,9 +182,7 @@
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
- <script>
-  import('./js/app.js').catch(e => alert('LỖI MODULE:\n' + e.message));
-</script>
-
+<script src="./js/bundle.js" defer></script>
+  
 </body>
 </html>
